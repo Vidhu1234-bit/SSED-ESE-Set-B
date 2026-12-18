@@ -268,4 +268,4 @@ https://github.com/Vidhu1234-bit/SSED-ESE-Set-B
 
 ## 23. Pull Request URL
 
-_To be updated upon PR creation to `atindeRR/SSED-ESE-Set-B:master`._
+https://github.com/atindeRR/SSED-ESE-Set-B/pull/26
