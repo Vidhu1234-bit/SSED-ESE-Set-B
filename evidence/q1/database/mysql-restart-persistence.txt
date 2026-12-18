@@ -1,0 +1,5 @@
+pod "mysql-b79689ddc-tzd72" deleted from food-ordering namespace
+Waiting for deployment "mysql" rollout to finish: 0 of 1 updated replicas are available...
+deployment "mysql" successfully rolled out
+=== ORDERS AFTER MYSQL POD RESTART ===
+[{"id":1,"order_id":"FOOD-1797582951574","items_json":"[{id=1, name=Margherita Pizza, price=249}]","created_at":"2026-12-18T08:35:51.000+00:00"}]

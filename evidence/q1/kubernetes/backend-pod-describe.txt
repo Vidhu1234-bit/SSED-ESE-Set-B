@@ -1,0 +1,66 @@
+﻿Name:             backend-569b798b7b-ns25t
+Namespace:        food-ordering
+Priority:         0
+Service Account:  default
+Node:             ssed-cluster-control-plane/172.19.0.2
+Start Time:       Fri, 18 Dec 2026 14:06:50 +0530
+Labels:           app=backend
+                  pod-template-hash=569b798b7b
+Annotations:      kubectl.kubernetes.io/restartedAt: 2026-12-18T14:06:50+05:30
+Status:           Running
+IP:               10.244.0.17
+IPs:
+  IP:           10.244.0.17
+Controlled By:  ReplicaSet/backend-569b798b7b
+Containers:
+  backend:
+    Container ID:   containerd://5f7c413e54c9e9309b2012b057c6cd904cdb498b5ca235fb3691121f344c4d4f
+    Image:          vidhu273001/food-ordering-backend:1.0.0
+    Image ID:       docker.io/vidhu273001/food-ordering-backend@sha256:d37125960be71b597939495b1f707616eacbeede7126f6e4df639c55b6553544
+    Port:           8080/TCP (http)
+    Host Port:      0/TCP (http)
+    State:          Running
+      Started:      Fri, 18 Dec 2026 14:07:02 +0530
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:      100m
+      memory:   256Mi
+    Liveness:   http-get http://:8080/health delay=45s timeout=3s period=15s #success=1 #failure=5
+    Readiness:  http-get http://:8080/health delay=20s timeout=3s period=10s #success=1 #failure=6
+    Environment:
+      SERVER_PORT:                 <set to the key 'SERVER_PORT' of config map 'food-ordering-config'>            Optional: false
+      SPRING_DATASOURCE_URL:       <set to the key 'SPRING_DATASOURCE_URL' of config map 'food-ordering-config'>  Optional: false
+      SPRING_DATASOURCE_USERNAME:  <set to the key 'MYSQL_USER' in secret 'food-ordering-secret'>                 Optional: false
+      SPRING_DATASOURCE_PASSWORD:  <set to the key 'MYSQL_PASSWORD' in secret 'food-ordering-secret'>             Optional: false
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-zdcht (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-zdcht:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age    From               Message
+  ----    ------     ----   ----               -------
+  Normal  Scheduled  3m15s  default-scheduler  Successfully assigned food-ordering/backend-569b798b7b-ns25t to ssed-cluster-control-plane
+  Normal  Pulling    3m14s  kubelet            spec.containers{backend}: Pulling image "vidhu273001/food-ordering-backend:1.0.0"
+  Normal  Pulled     3m3s   kubelet            spec.containers{backend}: Successfully pulled image "vidhu273001/food-ordering-backend:1.0.0" in 11.87s (11.87s including waiting). Image size: 96223721 bytes.
+  Normal  Created    3m3s   kubelet            spec.containers{backend}: Created container: backend
+  Normal  Started    3m3s   kubelet            spec.containers{backend}: Started container backend

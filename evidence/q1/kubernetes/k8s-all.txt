@@ -1,0 +1,30 @@
+﻿NAME                             READY   STATUS    RESTARTS   AGE
+pod/backend-569b798b7b-ns25t     1/1     Running   0          3m15s
+pod/frontend-68b5f5764-nz7pl     1/1     Running   0          8m42s
+pod/grafana-d8bfff67-qsk2f       1/1     Running   0          2m28s
+pod/mysql-b79689ddc-wvvgt        1/1     Running   0          4m2s
+pod/prometheus-78c88d654-9cqhk   1/1     Running   0          2m28s
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+service/backend      ClusterIP   10.96.88.41     <none>        8080/TCP         8m42s
+service/frontend     NodePort    10.96.25.13     <none>        80:30081/TCP     8m42s
+service/grafana      NodePort    10.96.171.36    <none>        3000:30300/TCP   2m28s
+service/mysql        ClusterIP   10.96.220.220   <none>        3306/TCP         8m42s
+service/prometheus   NodePort    10.96.132.159   <none>        9090:30090/TCP   2m28s
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/backend      1/1     1            1           8m42s
+deployment.apps/frontend     1/1     1            1           8m42s
+deployment.apps/grafana      1/1     1            1           2m28s
+deployment.apps/mysql        1/1     1            1           8m42s
+deployment.apps/prometheus   1/1     1            1           2m28s
+
+NAME                                   DESIRED   CURRENT   READY   AGE
+replicaset.apps/backend-569b798b7b     1         1         1       3m15s
+replicaset.apps/backend-6c4f46f4fc     0         0         0       5m6s
+replicaset.apps/backend-7475bcbb76     0         0         0       5m6s
+replicaset.apps/backend-76f46bbd8b     0         0         0       8m42s
+replicaset.apps/frontend-68b5f5764     1         1         1       8m42s
+replicaset.apps/grafana-d8bfff67       1         1         1       2m28s
+replicaset.apps/mysql-b79689ddc        1         1         1       8m42s
+replicaset.apps/prometheus-78c88d654   1         1         1       2m28s
